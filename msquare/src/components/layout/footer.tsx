@@ -167,12 +167,30 @@ export default function Footer() {
             <p className="text-text-muted text-sm">
               © {currentYear} MSquare Professionals Pvt. Ltd. All rights reserved.
             </p>
-            <nav aria-label="Legal links" className="flex space-x-6">
+            <nav aria-label="Legal links" className="flex flex-wrap justify-center gap-x-4 gap-y-2">
               <Link
                 href="/privacy"
                 className="text-text-muted hover:text-foreground text-sm transition-colors duration-150"
               >
                 Privacy Policy
+              </Link>
+              <Link
+                href="/return-policy"
+                className="text-text-muted hover:text-foreground text-sm transition-colors duration-150"
+              >
+                Return Policy
+              </Link>
+              <Link
+                href="/refund-policy"
+                className="text-text-muted hover:text-foreground text-sm transition-colors duration-150"
+              >
+                Refund Policy
+              </Link>
+              <Link
+                href="/disclaimer"
+                className="text-text-muted hover:text-foreground text-sm transition-colors duration-150"
+              >
+                Disclaimer
               </Link>
               <Link
                 href="/terms"
