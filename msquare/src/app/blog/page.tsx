@@ -176,8 +176,8 @@ function BlogContent() {
               Insights &amp; Strategies
             </span>
             <h1 className="font-display text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              The M Square
-              <span className="block text-zinc-500">Growth Blog</span>
+              Our Blog
+              <span className="block text-zinc-500">Ideas that grow brands.</span>
             </h1>
             <p className="text-xl text-zinc-400 leading-relaxed max-w-2xl">
               Tactical playbooks, case study breakdowns, and engineering deep-dives from the team

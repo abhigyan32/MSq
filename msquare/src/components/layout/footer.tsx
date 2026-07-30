@@ -17,6 +17,13 @@ const SERVICES = [
   { label: 'Web & Mobile Applications', href: '/services' },
 ]
 
+const COMPANY = [
+  { label: 'Our Clients', href: '/clients' },
+  { label: 'Our Blog', href: '/blog' },
+  { label: 'Case Studies', href: '/case-studies' },
+  { label: 'About Us', href: '/about' },
+]
+
 const SOCIAL = [
   { label: 'LinkedIn', Icon: Linkedin, href: '#' },
   { label: 'Twitter / X', Icon: Twitter, href: '#' },
@@ -60,7 +67,7 @@ export default function Footer() {
         whileInView="visible"
         viewport={{ once: true, margin: '-40px' }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-10">
 
           {/* Company Info */}
           <motion.div variants={itemVariants} className="lg:col-span-2">
@@ -97,6 +104,21 @@ export default function Footer() {
                     href={href}
                     className="group flex items-center gap-1.5 text-text-secondary hover:text-foreground transition-colors duration-150 text-sm"
                   >
+                    <span className="w-0 group-hover:w-2 h-px bg-primary-orange transition-all duration-200 overflow-hidden" />
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Company */}
+          <motion.div variants={itemVariants}>
+            <h3 className="font-semibold text-foreground mb-6 text-sm tracking-wide">Company</h3>
+            <ul className="space-y-2.5">
+              {COMPANY.map(({ label, href }) => (
+                <li key={label}>
+                  <Link href={href} className="group flex items-center gap-1.5 text-text-secondary hover:text-foreground transition-colors duration-150 text-sm">
                     <span className="w-0 group-hover:w-2 h-px bg-primary-orange transition-all duration-200 overflow-hidden" />
                     {label}
                   </Link>
