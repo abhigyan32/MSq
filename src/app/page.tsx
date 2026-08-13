@@ -117,13 +117,10 @@ export default function HomePage() {
 
             <motion.h1
               variants={heroItem}
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 sm:mb-8 leading-[1.05] tracking-tight"
-              style={{ color: '#F2F2F7' }}
+              className="text-display-xl mb-6 sm:mb-8 font-bold leading-[1.05] tracking-tight"
             >
-              Building Growth Infrastructure
-              <span className="block mt-1 sm:mt-2" style={{ color: 'rgba(242,242,247,0.45)' }}>
-                for Modern Businesses.
-              </span>
+              <span className="block text-gradient">Building Growth Infrastructure</span>
+              <span className="block mt-1 sm:mt-2 text-gradient-subtle">for Modern Businesses.</span>
             </motion.h1>
 
             <motion.p
@@ -138,14 +135,14 @@ export default function HomePage() {
               variants={heroItem}
               className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center"
             >
-              <Button asChild size="lg" className="w-full sm:w-auto text-base sm:text-lg px-8 sm:px-10 py-4 group" aria-label="Build your growth system with MSquare">
-                <Link href="/contact">
+              <Button asChild variant="primary" size="lg" className="w-full sm:w-auto" aria-label="Build your growth system with MSquare">
+                <Link href="/contact" className="inline-flex items-center">
                   Build Your Growth System
                   <ArrowRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto text-base sm:text-lg px-8 sm:px-10 py-4">
-                <Link href="/services">Explore Services</Link>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                <Link href="/services" className="inline-flex items-center">Explore Services</Link>
               </Button>
             </motion.div>
           </motion.div>
@@ -361,7 +358,7 @@ export default function HomePage() {
             className="text-center mt-12"
           >
             <Button asChild variant="outline" size="lg" className="group">
-              <Link href="/services">
+              <Link href="/services" className="inline-flex items-center">
                 View All Services
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -405,18 +402,8 @@ export default function HomePage() {
             attracts customers, automates operations, and scales with confidence.
           </p>
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Button
-              asChild
-              size="lg"
-              className="text-lg px-10 py-4 group"
-              style={{
-                background: 'rgba(255,255,255,0.95)',
-                color: '#111',
-                boxShadow: '0 2px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.9)',
-              }}
-              aria-label="Build your growth system with MSquare"
-            >
-              <Link href="/contact">
+            <Button asChild variant="primary" size="lg" className="text-lg px-10 py-4 group" aria-label="Build your growth system with MSquare">
+              <Link href="/contact" className="inline-flex items-center">
                 Build Your Growth System
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
