@@ -28,7 +28,3 @@ install.log
 
 # local backups
 src_backup/
-
-# ignore temporary backups created during repo flatten
-nested-msquare-backup/
-msquare-old/
