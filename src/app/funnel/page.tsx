@@ -6,6 +6,7 @@ import { ArrowRight, ArrowLeft, Check, Building, Target, TrendingUp, Zap, Calend
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Section } from '@/components/ui/section'
+import { PageHero } from '@/components/ui/page-hero'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
 
@@ -150,8 +151,18 @@ export default function FunnelPage() {
   return (
     <div className="min-h-screen bg-black text-white">
       <Navigation />
+      <PageHero
+        badge="Growth Strategy"
+        title={
+          <>
+            Get Your Custom Growth Strategy
+            <span className="mt-2 block text-white/35">Built for your business.</span>
+          </>
+        }
+        description="Answer a few quick questions and we’ll map the system, scope, and investment that best fits your next growth stage."
+      />
       
-      <Section className="pt-32 lg:pt-40 pb-20">
+      <Section className="pt-20 pb-20">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}

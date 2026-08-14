@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
+import { PageHero } from '@/components/ui/page-hero'
 import { pillars } from '@/data/services'
 
 const cardVariants = {
@@ -24,26 +25,16 @@ export default function ServicesPage() {
     <div className="min-h-screen grain-overlay" style={{ background: '#0C0C0F', color: '#F2F2F7' }}>
       <Navigation />
 
-      {/* ── Page Header ── */}
-      <section className="section-padding" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="container-custom max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 24, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="section-label mb-6 block">What We Do</span>
-            <h1 className="font-display text-5xl lg:text-7xl font-bold mb-6 leading-tight" style={{ color: '#F2F2F7' }}>
-              Services That
-              <span className="block" style={{ color: 'rgba(242,242,247,0.35)' }}>Drive Growth</span>
-            </h1>
-            <p className="text-xl leading-relaxed max-w-2xl" style={{ color: 'rgba(242,242,247,0.55)' }}>
-              We combine cutting-edge technology with full-funnel marketing to build scalable
-              digital ecosystems for ambitious brands.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        badge="What We Do"
+        title={
+          <>
+            Services That
+            <span className="mt-2 block text-white/35">Drive Growth</span>
+          </>
+        }
+        description="We combine cutting-edge technology with full-funnel marketing to build scalable digital ecosystems for ambitious brands."
+      />
 
       {/* ── Pillars ── */}
       {pillars.map((pillar, pillarIndex) => {

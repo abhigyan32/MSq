@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
+import { PageHero } from '@/components/ui/page-hero'
 import { brand, stats, verticals, testimonials, whyUs } from '@/data/content'
 
 const VERTICAL_ICONS: Record<string, React.ElementType> = {
@@ -80,42 +81,17 @@ export default function AboutPage() {
     <div className="min-h-screen grain-overlay" style={{ background: '#0C0C0F', color: '#F2F2F7' }}>
       <Navigation />
 
-      {/* ── Hero ── */}
-      <section className="section-padding" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="container-custom">
-          <motion.div
-            className="max-w-4xl"
-            initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="section-label mb-6 block">Our Story</span>
-            <h1 className="font-display text-5xl lg:text-7xl font-bold mb-8 leading-tight" style={{ color: '#F2F2F7' }}>
-              Building Growth Infrastructure
-              <span className="block" style={{ color: 'rgba(242,242,247,0.35)' }}>for Modern Businesses.</span>
-            </h1>
-            <p className="text-xl leading-relaxed max-w-3xl mb-12" style={{ color: 'rgba(242,242,247,0.55)' }}>
-              {brand.about}
-            </p>
-
-            <div className="flex flex-wrap gap-10">
-              {stats.map((s, i) => (
-                <motion.div
-                  key={s.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <div className={`font-display text-4xl font-bold mb-1 ${s.accent === 'orange' ? 'text-primary-orange' : 'text-primary-blue'}`}>
-                    {s.value}
-                  </div>
-                  <div className="text-sm" style={{ color: 'rgba(242,242,247,0.4)' }}>{s.label}</div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        badge="Our Story"
+        title={
+          <>
+            Building Growth Infrastructure
+            <span className="mt-2 block text-white/35">for Modern Businesses.</span>
+          </>
+        }
+        description={brand.about}
+        stats={stats}
+      />
 
       {/* ── The Problem We Solve ── */}
       <section className="section-padding" style={{ background: '#13131A', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>

@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
+import { PageHero } from '@/components/ui/page-hero'
 import { stats } from '@/data/content'
 
 interface CaseStudy {
@@ -130,41 +131,21 @@ export default function CaseStudiesPage() {
     <div className="min-h-screen bg-black text-white">
       <Navigation />
 
-      {/* ── Hero ── */}
-      <section className="section-padding border-b border-zinc-900">
-        <div className="container-custom">
-          <motion.div
-            className="max-w-3xl"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="inline-block px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 text-xs font-medium tracking-widest uppercase mb-6">
-              Proof of Work
-            </span>
-            <h1 className="font-display text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              Real Results.
-              <span className="block text-zinc-500">Real Growth.</span>
-            </h1>
-            <p className="text-xl text-zinc-400 leading-relaxed max-w-2xl mb-12">
-              Over {new Date().getFullYear() - 1996}+ years and 100+ platforms designed, we&apos;ve
-              learned that sustainable growth comes from systems — not campaigns. Here&apos;s the evidence.
-            </p>
-
-            {/* Stats strip */}
-            <div className="flex flex-wrap gap-10">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <div className={`font-display text-3xl font-bold mb-1 ${s.accent === 'orange' ? 'text-primary-orange' : 'text-primary-blue'}`}>
-                    {s.value}
-                  </div>
-                  <div className="text-zinc-500 text-sm">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        badge="Proof of Work"
+        title={
+          <>
+            Real Results.
+            <span className="mt-2 block text-white/35">Real Growth.</span>
+          </>
+        }
+        description={
+          <>
+            Over {new Date().getFullYear() - 1996}+ years and 100+ platforms designed, we&apos;ve learned that sustainable growth comes from systems — not campaigns. Here&apos;s the evidence.
+          </>
+        }
+        stats={stats}
+      />
 
       {/* ── Case studies ── */}
       <section className="section-padding">

@@ -9,6 +9,7 @@ import type { LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Newsletter } from '@/components/ui/newsletter'
 import { ScrollProgress } from '@/components/ui/scroll-progress'
+import { PageHero } from '@/components/ui/page-hero'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
 import { readingTime } from '@/lib/utils'
@@ -163,29 +164,16 @@ function BlogContent() {
       <ScrollProgress />
       <Navigation />
 
-      {/* ── Hero ── */}
-      <section className="section-padding border-b border-zinc-900">
-        <div className="container-custom">
-          <motion.div
-            className="max-w-3xl"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="inline-block px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 text-xs font-medium tracking-widest uppercase mb-6">
-              Insights &amp; Strategies
-            </span>
-            <h1 className="font-display text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              Our Blog
-              <span className="block text-zinc-500">Ideas that grow brands.</span>
-            </h1>
-            <p className="text-xl text-zinc-400 leading-relaxed max-w-2xl">
-              Tactical playbooks, case study breakdowns, and engineering deep-dives from the team
-              building growth systems for ambitious businesses.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        badge="Insights & Strategies"
+        title={
+          <>
+            Our Blog
+            <span className="mt-2 block text-white/35">Ideas that grow brands.</span>
+          </>
+        }
+        description="Tactical playbooks, case study breakdowns, and engineering deep-dives from the team building growth systems for ambitious businesses."
+      />
 
       {/* ── Featured post (only shown on "All" tab) ── */}
       {featured && activeCategory === 'All' && (

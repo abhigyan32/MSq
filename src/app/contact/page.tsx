@@ -7,6 +7,7 @@ import { ArrowRight, Mail, Phone, MapPin, Clock, Send, CheckCircle2, Loader2 } f
 import { Button } from '@/components/ui/button'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
+import { PageHero } from '@/components/ui/page-hero'
 import { contact, offices, stats } from '@/data/content'
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error'
@@ -82,40 +83,21 @@ export default function ContactPage() {
     <div className="min-h-screen bg-black text-white">
       <Navigation />
 
-      {/* ── Hero ── */}
-      <section className="section-padding border-b border-zinc-900">
-        <div className="container-custom">
-          <motion.div
-            className="max-w-3xl"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="inline-block px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 text-xs font-medium tracking-widest uppercase mb-6">
-              Let&apos;s Talk
-            </span>
-            <h1 className="font-display text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              Scale Your Brand.
-              <span className="block text-zinc-500">Start Here.</span>
-            </h1>
-            <p className="text-xl text-zinc-400 leading-relaxed mb-12">
-              Tell us about your growth goals. We respond within {contact.responseTime} — no
-              boilerplate, no sales scripts. Just a focused conversation with someone who can actually help.
-            </p>
-
-            <div className="flex flex-wrap gap-10">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <div className={`font-display text-3xl font-bold mb-1 ${s.accent === 'orange' ? 'text-primary-orange' : 'text-primary-blue'}`}>
-                    {s.value}
-                  </div>
-                  <div className="text-zinc-500 text-sm">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        badge="Let's Talk"
+        title={
+          <>
+            Scale Your Brand.
+            <span className="mt-2 block text-white/35">Start Here.</span>
+          </>
+        }
+        description={
+          <>
+            Tell us about your growth goals. We respond within {contact.responseTime} — no boilerplate, no sales scripts. Just a focused conversation with someone who can actually help.
+          </>
+        }
+        stats={stats}
+      />
 
       {/* ── Contact channels ── */}
       <section className="section-padding bg-zinc-950 border-b border-zinc-900">

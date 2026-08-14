@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld'
 import { WhatsAppButton } from '@/components/ui/whatsapp-button'
@@ -7,13 +7,6 @@ import { WhatsAppButton } from '@/components/ui/whatsapp-button'
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
-  display: 'swap',
-  preload: true,
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
   display: 'swap',
   preload: true,
 })
@@ -87,12 +80,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={inter.variable}>
       <head>
         <OrganizationJsonLd />
         <WebSiteJsonLd />
       </head>
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased bg-background text-foreground">
         {children}
         <WhatsAppButton />
       </body>

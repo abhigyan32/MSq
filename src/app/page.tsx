@@ -70,7 +70,10 @@ const pillarCard = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen grain-overlay" style={{ background: '#0C0C0F', color: '#F2F2F7' }}>
+    <div className="min-h-screen grain-overlay ambient-shell" style={{ background: '#0C0C0F', color: '#F2F2F7' }}>
+      <div className="artifact-orb artifact-orb--orange" />
+      <div className="artifact-orb artifact-orb--blue" />
+      <div className="artifact-line artifact-line--horizontal" />
       <Navigation />
 
       {/* ── Hero ── */}
@@ -181,14 +184,13 @@ export default function HomePage() {
                 transition={{ delay: index * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 viewport={{ once: true }}
                 whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                className="relative rounded-2xl p-8 text-center overflow-hidden group"
+                className="artifact-card relative rounded-2xl p-8 text-center overflow-hidden group"
                 style={{
                   background: '#13131A',
                   border: '1px solid rgba(255,255,255,0.07)',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05)',
                 }}
               >
-                {/* Hover glow */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
                   style={{
                     background: stat.accent === 'orange'
@@ -204,6 +206,68 @@ export default function HomePage() {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── What We Do ── */}
+      <section className="section-padding-sm relative overflow-hidden" style={{ background: '#0C0C0F' }}>
+        <div className="absolute inset-0 opacity-70" style={{ background: 'radial-gradient(circle at top left, rgba(249,115,22,0.12), transparent 35%), radial-gradient(circle at bottom right, rgba(59,130,246,0.12), transparent 35%)' }} />
+        <div className="container-custom relative z-10">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr] items-stretch">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true }}
+              className="rounded-3xl p-7 md:p-8 border"
+              style={{
+                background: 'rgba(19,19,26,0.8)',
+                borderColor: 'rgba(255,255,255,0.08)',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.2)',
+              }}
+            >
+              <span className="section-label">What we do</span>
+              <h3 className="mt-5 text-3xl md:text-4xl font-bold leading-tight" style={{ color: '#F2F2F7' }}>
+                We help brands turn attention into pipeline and clicks into revenue.
+              </h3>
+              <p className="mt-4 text-base md:text-lg max-w-xl" style={{ color: 'rgba(242,242,247,0.72)' }}>
+                As a digital marketing agency, we combine performance marketing, content strategy, automation, and web experiences to build full-funnel growth systems that make every customer touchpoint work harder.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {['Paid Media', 'SEO', 'Landing Pages', 'Lead Funnels', 'CRM Automation', 'Analytics'].map((item) => (
+                  <div key={item} className="rounded-xl border px-3 py-2 text-sm font-medium text-center" style={{ background: 'rgba(255,255,255,0.02)', borderColor: 'rgba(255,255,255,0.08)', color: 'rgba(242,242,247,0.82)' }}>
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08 }}
+              viewport={{ once: true }}
+              className="grid gap-4"
+            >
+              <div className="rounded-3xl border p-6" style={{ background: 'linear-gradient(135deg, rgba(249,115,22,0.12), rgba(19,19,26,0.8))', borderColor: 'rgba(249,115,22,0.2)' }}>
+                <p className="text-xs uppercase tracking-[0.18em]" style={{ color: 'rgba(249,115,22,0.9)' }}>Performance</p>
+                <div className="mt-4 text-4xl font-bold text-white">3.2x</div>
+                <p className="mt-2 text-sm" style={{ color: 'rgba(242,242,247,0.72)' }}>Average lift in qualified leads across campaign and funnel optimization projects.</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl border p-5" style={{ background: 'rgba(19,19,26,0.8)', borderColor: 'rgba(255,255,255,0.08)' }}>
+                  <div className="text-2xl font-bold text-primary-blue">24/7</div>
+                  <div className="mt-2 text-sm" style={{ color: 'rgba(242,242,247,0.64)' }}>Campaign monitoring</div>
+                </div>
+                <div className="rounded-2xl border p-5" style={{ background: 'rgba(19,19,26,0.8)', borderColor: 'rgba(255,255,255,0.08)' }}>
+                  <div className="text-2xl font-bold text-primary-orange">90+</div>
+                  <div className="mt-2 text-sm" style={{ color: 'rgba(242,242,247,0.64)' }}>Funnels built</div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
