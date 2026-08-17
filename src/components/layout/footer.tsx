@@ -50,14 +50,14 @@ export default function Footer() {
     <footer
       className="relative border-t border-border grain-overlay overflow-hidden"
       aria-label="Site footer"
-      style={{ background: '#0C0C0F' }}
+      style={{ background: 'linear-gradient(180deg, #0C0C0F 0%, #07070A 100%)' }}
     >
-      {/* Subtle gradient orbs */}
-      <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.04) 0%, transparent 70%)' }}
+      {/* Decorative gradient orbs */}
+      <div className="absolute bottom-0 left-1/4 w-80 h-80 rounded-full pointer-events-none opacity-50"
+        style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%)', filter: 'blur(40px)' }}
       />
-      <div className="absolute top-0 right-1/4 w-96 h-48 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse, rgba(59,130,246,0.03) 0%, transparent 70%)' }}
+      <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full pointer-events-none opacity-40"
+        style={{ background: 'radial-gradient(ellipse, rgba(59,130,246,0.06) 0%, transparent 70%)', filter: 'blur(50px)' }}
       />
 
       <motion.div
@@ -96,7 +96,10 @@ export default function Footer() {
 
           {/* Services */}
           <motion.div variants={itemVariants}>
-            <h3 className="font-semibold text-foreground mb-6 text-sm tracking-wide">Services</h3>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="accent-bar w-1 h-6" />
+              <h3 className="font-semibold text-foreground text-sm tracking-wide">Services</h3>
+            </div>
             <ul className="space-y-2.5">
               {SERVICES.map(({ label, href }) => (
                 <li key={label}>

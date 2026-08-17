@@ -9,7 +9,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "relative rounded-2xl transition-all duration-300",
+      "relative rounded-2xl transition-all duration-300 elevated-card",
       "bg-surface border border-border",
       "shadow-card",
       "[&:hover]:shadow-card-hover [&:hover]:border-border-strong",

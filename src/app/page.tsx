@@ -157,6 +157,9 @@ export default function HomePage() {
         />
       </section>
 
+      {/* ── Divider ── */}
+      <div className="section-divider" />
+
       {/* ── Stats ── */}
       <section className="section-padding" style={{ background: '#0C0C0F' }}>
         <div className="container-custom">
@@ -183,8 +186,8 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: index * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 viewport={{ once: true }}
-                whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                className="artifact-card relative rounded-2xl p-8 text-center overflow-hidden group"
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                className="stat-card artifact-card relative rounded-2xl p-8 text-center overflow-hidden group"
                 style={{
                   background: '#13131A',
                   border: '1px solid rgba(255,255,255,0.07)',
@@ -210,6 +213,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── Divider ── */}
+      <div className="section-divider" />
+
       {/* ── What We Do ── */}
       <section className="section-padding-sm relative overflow-hidden" style={{ background: '#0C0C0F' }}>
         <div className="absolute inset-0 opacity-70" style={{ background: 'radial-gradient(circle at top left, rgba(249,115,22,0.12), transparent 35%), radial-gradient(circle at bottom right, rgba(59,130,246,0.12), transparent 35%)' }} />
@@ -220,11 +226,10 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
               viewport={{ once: true }}
-              className="rounded-3xl p-7 md:p-8 border"
+              className="elevated-card rounded-3xl p-7 md:p-8 border relative"
               style={{
-                background: 'rgba(19,19,26,0.8)',
-                borderColor: 'rgba(255,255,255,0.08)',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.2)',
+                background: 'linear-gradient(135deg, rgba(19,19,26,0.9), rgba(13,13,18,0.85))',
+                borderColor: 'rgba(249,115,22,0.15)',
               }}
             >
               <span className="section-label">What we do</span>
@@ -251,18 +256,21 @@ export default function HomePage() {
               viewport={{ once: true }}
               className="grid gap-4"
             >
-              <div className="rounded-3xl border p-6" style={{ background: 'linear-gradient(135deg, rgba(249,115,22,0.12), rgba(19,19,26,0.8))', borderColor: 'rgba(249,115,22,0.2)' }}>
+              <div className="elevated-card rounded-3xl border p-6 relative" style={{ background: 'linear-gradient(135deg, rgba(249,115,22,0.08), rgba(19,19,26,0.85))', borderColor: 'rgba(249,115,22,0.2)' }}>
+                <div className="accent-bar" />
                 <p className="text-xs uppercase tracking-[0.18em]" style={{ color: 'rgba(249,115,22,0.9)' }}>Performance</p>
                 <div className="mt-4 text-4xl font-bold text-white">3.2x</div>
                 <p className="mt-2 text-sm" style={{ color: 'rgba(242,242,247,0.72)' }}>Average lift in qualified leads across campaign and funnel optimization projects.</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl border p-5" style={{ background: 'rgba(19,19,26,0.8)', borderColor: 'rgba(255,255,255,0.08)' }}>
+                <div className="elevated-card rounded-2xl border p-5 relative" style={{ background: 'linear-gradient(135deg, rgba(59,130,246,0.06), rgba(19,19,26,0.85))', borderColor: 'rgba(59,130,246,0.15)' }}>
+                  <div className="accent-bar accent-bar--blue" />
                   <div className="text-2xl font-bold text-primary-blue">24/7</div>
                   <div className="mt-2 text-sm" style={{ color: 'rgba(242,242,247,0.64)' }}>Campaign monitoring</div>
                 </div>
-                <div className="rounded-2xl border p-5" style={{ background: 'rgba(19,19,26,0.8)', borderColor: 'rgba(255,255,255,0.08)' }}>
+                <div className="elevated-card rounded-2xl border p-5 relative" style={{ background: 'linear-gradient(135deg, rgba(249,115,22,0.06), rgba(19,19,26,0.85))', borderColor: 'rgba(249,115,22,0.15)' }}>
+                  <div className="accent-bar" />
                   <div className="text-2xl font-bold text-primary-orange">90+</div>
                   <div className="mt-2 text-sm" style={{ color: 'rgba(242,242,247,0.64)' }}>Funnels built</div>
                 </div>

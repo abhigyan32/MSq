@@ -8,31 +8,31 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Premium dark system — deep charcoal, not pure black
-        background: '#0C0C0F',
-        foreground: '#F2F2F7',
+        // Premium dark system — sophisticated charcoal with depth
+        background: '#0A0A0D',
+        foreground: '#F8F8FB',
         surface: {
-          DEFAULT: '#13131A',
-          raised: '#1C1C26',
-          lowered: '#09090D',
-          glass: 'rgba(19,19,26,0.7)',
+          DEFAULT: '#12121A',
+          raised: '#1A1A26',
+          lowered: '#08080B',
+          glass: 'rgba(18,18,26,0.7)',
         },
         border: {
           DEFAULT: 'rgba(255,255,255,0.08)',
-          strong: 'rgba(255,255,255,0.14)',
-          subtle: 'rgba(255,255,255,0.04)',
-          glow: 'rgba(249,115,22,0.25)',
-          glowBlue: 'rgba(37,99,235,0.25)',
+          strong: 'rgba(255,255,255,0.16)',
+          subtle: 'rgba(255,255,255,0.03)',
+          glow: 'rgba(249,115,22,0.3)',
+          glowBlue: 'rgba(59,130,246,0.3)',
         },
         text: {
-          primary: '#F2F2F7',
-          secondary: '#9898A6',
-          muted: '#5C5C6E',
-          disabled: '#3A3A48',
+          primary: '#F8F8FB',
+          secondary: '#A6A6B8',
+          muted: '#6E6E82',
+          disabled: '#4A4A5E',
         },
-        // Brand accent colors
-        'primary-orange': '#F97316',
-        'primary-blue': '#3B82F6',
+        // Enhanced brand accent colors with gradients
+        'primary-orange': '#FF8C42',
+        'primary-blue': '#42A5FF',
         // Semantic colors for states
         accent: {
           DEFAULT: '#F2F2F7',
@@ -63,6 +63,19 @@ module.exports = {
         sans: ['var(--font-inter)', 'Inter', 'Segoe UI', 'sans-serif'],
         display: ['var(--font-inter)', 'Inter', 'Segoe UI', 'sans-serif'],
       },
+      fontSize: {
+        'xs': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.5px' }],
+        'sm': ['0.875rem', { lineHeight: '1.25rem', letterSpacing: '0.3px' }],
+        'base': ['1rem', { lineHeight: '1.5rem', letterSpacing: '0px' }],
+        'lg': ['1.125rem', { lineHeight: '1.75rem', letterSpacing: '-0.3px' }],
+        'xl': ['1.25rem', { lineHeight: '1.75rem', letterSpacing: '-0.4px' }],
+        '2xl': ['1.5rem', { lineHeight: '2rem', letterSpacing: '-0.5px' }],
+        '3xl': ['1.875rem', { lineHeight: '2.25rem', letterSpacing: '-0.6px' }],
+        '4xl': ['2.25rem', { lineHeight: '2.5rem', letterSpacing: '-0.8px' }],
+        '5xl': ['3rem', { lineHeight: '3.5rem', letterSpacing: '-1px' }],
+        '6xl': ['3.75rem', { lineHeight: '4.5rem', letterSpacing: '-1.2px' }],
+        '7xl': ['4.5rem', { lineHeight: '5.5rem', letterSpacing: '-1.5px' }],
+      },
       animation: {
         'fade-in': 'fadeIn 0.6s cubic-bezier(0.16,1,0.3,1)',
         'slide-up': 'slideUp 0.6s cubic-bezier(0.16,1,0.3,1)',
@@ -72,6 +85,8 @@ module.exports = {
         'glow-pulse': 'glowPulse 3s ease-in-out infinite',
         'float': 'float 6s ease-in-out infinite',
         'border-flow': 'borderFlow 4s linear infinite',
+        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+        'float-delayed': 'float 8s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -129,13 +144,16 @@ module.exports = {
         xs: '2px',
       },
       boxShadow: {
-        'glow-orange': '0 0 30px rgba(249,115,22,0.15), 0 0 60px rgba(249,115,22,0.05)',
-        'glow-blue': '0 0 30px rgba(59,130,246,0.15), 0 0 60px rgba(59,130,246,0.05)',
-        'glow-sm': '0 0 12px rgba(249,115,22,0.12)',
-        'inner-highlight': 'inset 0 1px 0 rgba(255,255,255,0.06)',
-        'card': '0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05)',
-        'card-hover': '0 2px 8px rgba(0,0,0,0.5), 0 16px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)',
-        'nav': '0 1px 0 rgba(255,255,255,0.05), 0 4px 24px rgba(0,0,0,0.4)',
+        'glow-orange': '0 0 30px rgba(255,140,66,0.2), 0 0 60px rgba(255,140,66,0.08)',
+        'glow-blue': '0 0 30px rgba(66,165,255,0.2), 0 0 60px rgba(66,165,255,0.08)',
+        'glow-sm': '0 0 16px rgba(255,140,66,0.15)',
+        'inner-highlight': 'inset 0 1px 0 rgba(255,255,255,0.08)',
+        'card': '0 2px 4px rgba(0,0,0,0.5), 0 12px 32px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.06)',
+        'card-hover': '0 4px 8px rgba(0,0,0,0.6), 0 20px 48px rgba(255,140,66,0.12), inset 0 1px 0 rgba(255,255,255,0.1)',
+        'nav': '0 1px 0 rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.5)',
+        'elevation-1': '0 1px 2px rgba(0,0,0,0.4)',
+        'elevation-2': '0 4px 12px rgba(0,0,0,0.35)',
+        'elevation-3': '0 12px 32px rgba(0,0,0,0.3)',
       },
     },
   },

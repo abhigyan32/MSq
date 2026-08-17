@@ -18,7 +18,7 @@ interface PageHeroProps {
 
 export function PageHero({ badge, title, description, stats = [], className = '' }: PageHeroProps) {
   return (
-    <section className={`relative overflow-hidden border-b border-white/10 ${className}`}>
+    <section className={`relative overflow-hidden border-b border-white/10 premium-border ${className}`}>
       <Image
         src="/msquarebg.png"
         alt=""
@@ -34,6 +34,8 @@ export function PageHero({ badge, title, description, stats = [], className = ''
             'linear-gradient(to bottom, rgba(12,12,15,0.8) 0%, rgba(12,12,15,0.6) 42%, rgba(12,12,15,0.78) 100%)',
         }}
       />
+
+      <div className="absolute top-0 left-0 right-0 h-px z-[1] section-divider" />
 
       <div className="absolute inset-0 z-[2] pointer-events-none">
         <div
@@ -68,7 +70,7 @@ export function PageHero({ badge, title, description, stats = [], className = ''
             </div>
           )}
 
-          <h1 className="text-display-xl mb-6 leading-[1.05] tracking-tight text-white">
+          <h1 className="text-display-xl mb-6 leading-[1.05] tracking-tight text-white glow-accent">
             {title}
           </h1>
 
@@ -84,19 +86,25 @@ export function PageHero({ badge, title, description, stats = [], className = ''
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 flex flex-wrap gap-6 sm:gap-10"
+            className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6"
           >
-            {stats.map((stat) => (
-              <div key={stat.label} className="min-w-[120px]">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + index * 0.05, duration: 0.5 }}
+                className="stat-card rounded-xl p-4"
+              >
                 <div
-                  className={`font-display text-3xl font-bold sm:text-4xl ${
+                  className={`font-display text-2xl sm:text-3xl font-bold ${
                     stat.accent === 'orange' ? 'text-primary-orange' : 'text-primary-blue'
                   }`}
                 >
                   {stat.value}
                 </div>
-                <div className="mt-1 text-sm text-white/50">{stat.label}</div>
-              </div>
+                <div className="mt-2 text-xs sm:text-sm text-white/50">{stat.label}</div>
+              </motion.div>
             ))}
           </motion.div>
         )}
